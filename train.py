@@ -3,6 +3,7 @@ from tqdm.auto import tqdm
 import pickle
 import time
 import os.path 
+import random
 
 
 import torch
@@ -155,11 +156,23 @@ def test_model(model, test_loader, device):
 
 
 
+def set_seed(seed):
+    """(group7) seed python / numpy / torch (CPU+CUDA) RNGs"""
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+
+
 def train_one_run(args, r=None, return_dict=None):
     """
     This function train the model with one run. The evaluation results (e.g., loss/accuracy) are returned via "return_dict" or directly via "result"
     """
+    # (group7) optional seeding; run r of a multi-run job uses seed + r
+    if getattr(args, "seed", None) is not None:
+        set_seed(args.seed + (r if r is not None else 0))
+
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    print(f"device: {device}")
     t_list = np.linspace(1, args.num_iters-1, num=min(50, args.num_iters-1), dtype=int)
 
     num_points = len(t_list)

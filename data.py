@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -8,8 +9,8 @@ from torchvision import datasets, transforms
 # to split the dataset into non-iid subset
 from torch.utils.data import Subset, Dataset
 # to assemble different existing datasets (a list of Dataset) 
-import tensorflow as tf
-import tensorflow_federated as tff
+# NOTE (group7): tensorflow / tensorflow_federated are only needed for FEMNIST,
+# so they are imported lazily inside load_data_femnist() (MNIST/CIFAR run without them).
 import random
 import warnings
 warnings.filterwarnings("ignore")
@@ -101,7 +102,7 @@ def load_data_mnist(args):
     idx_attacker= np.array([]).astype(int)
     attacker= Attacker()
 
-    data_root = "../../data/mnist"
+    data_root = os.path.join(args.data_root, "mnist")  # group7: was "../../data/mnist" (relative to cwd)
     num_clients = args.num_clients
 
 
@@ -186,7 +187,7 @@ def load_data_cifar(args):
     )
 
 
-    data_root = "../../data/cifar10"
+    data_root = os.path.join(args.data_root, "cifar10")  # group7: was "../../data/cifar10"
     num_clients = args.num_clients
     data_per_client = int(50000 / num_clients) 
 
@@ -264,6 +265,9 @@ class TFDatasetToTorch(Dataset):
     
 
 def load_data_femnist(args):
+    import tensorflow as tf  # group7: lazy import, only FEMNIST needs TF/TFF
+    import tensorflow_federated as tff
+
     #config = tf.compat.v1.ConfigProto()
     #config.gpu_options.per_process_gpu_memory_fraction = 0.02
     #session = tf.compat.v1.Session(config=config)
@@ -281,7 +285,7 @@ def load_data_femnist(args):
         transforms.Normalize((0.1307,), (0.3081,))
     ])
 
-    data_root = "../../data/femnist"
+    data_root = os.path.join(args.data_root, "femnist")  # group7: was "../../data/femnist"
     num_clients = args.num_clients
 
     raw_train, raw_test = tff.simulation.datasets.emnist.load_data(cache_dir=data_root, only_digits=False)

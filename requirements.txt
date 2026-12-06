@@ -1,0 +1,11 @@
+# (group7) Exact versions verified on 2026-12-07: Python 3.11.16, WSL2 Ubuntu 26.04, RTX 4050 Laptop (driver 592.82).
+# On Linux, the PyPI torch wheel is the CUDA 13.2 build. On Windows / Mac / old NVIDIA drivers see README section 2.
+# tensorflow / tensorflow_federated are NOT needed (FEMNIST only; imported lazily in data.py).
+torch==2.15.0
+torchvision==0.29.2
+opacus==1.6.0
+opt_einsum==3.4.0
+numpy==2.4.6
+scipy==1.17.1
+tqdm==4.70.1
+pyyaml==6.0.4

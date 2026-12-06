@@ -1,4 +1,5 @@
 import argparse
+import os
 
 def get_args():
     parser = argparse.ArgumentParser()
@@ -132,6 +133,18 @@ def get_args():
     )
 
     # other args
+    parser.add_argument(
+        "--data-root",
+        type=str,
+        default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "data"),
+        help="(group7) folder for datasets, sub-folders mnist/ cifar10/ femnist/ are created inside (default: <repo>/data)",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="(group7) random seed for data split, sampling, client selection and DP noise; run r uses seed+r (default: None = unseeded, as the original code)",
+    )
     parser.add_argument(
         "--show-iter-acc",
         action="store_true",
