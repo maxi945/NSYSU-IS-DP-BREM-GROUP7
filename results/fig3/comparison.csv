@@ -1,0 +1,10 @@
+﻿method,malicious_pct,paper_estimate_pct,group_pct,group_minus_paper_pp,group_drop_from_0_pp,source
+DP-BREM,0,96.1,95.83,-0.3,0.0,results\fig3\dpbrem_noattack_eps3_seed1.p
+DP-BREM,20,92.2,87.17,-5.01,8.66,results\fig3\dpbrem_ipm_K20_sigma006_T1000_seed1.p
+DP-BREM,30,74.9,77.73,2.84,18.1,results\fig3\dpbrem_ipm_K30_sigma006_T1000_seed1.p
+DP-LFH,0,93.3,93.36,0.1,0.0,results\fig3\dplfh_no_attack_K0_sigma006_T1000_seed1.p
+DP-LFH,20,10.1,12.7,2.61,80.66,results\fig3\dplfh_ipm_K20_sigma006_T1000_seed1.p
+DP-LFH,30,11.4,9.82,-1.53,83.54,results\fig3\dplfh_ipm_K30_sigma006_T1000_seed1.p
+DP-FedSGD,0,95.6,94.6,-0.98,0.0,results\fig3\dpfedsgd_no_attack_K0_sigma006_T1000_seed1.p
+DP-FedSGD,20,83.8,78.58,-5.26,16.02,results\fig3\dpfedsgd_ipm_K20_sigma006_T1000_seed1.p
+DP-FedSGD,30,54.1,44.3,-9.75,50.3,results\fig3\dpfedsgd_ipm_K30_sigma006_T1000_seed1.p
