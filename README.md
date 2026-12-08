@@ -316,3 +316,101 @@ This is the code of our work [DP-BREM](https://arxiv.org/abs/2306.12608) [USENIX
 
 1. Directly run `main.py` with the required parameters, see `get_args()` in `arg.py` for more details.
 2. Use `set_args()` in `arg.py` to get the object args, then pass it into `train_one_run_and_write_to_file(args, filename)` in `train.py`. If you want to process multiple jobs, pass a list of args to `sequntial_train_and_write_file(args_list, filename_list).`
+
+---
+
+## Group 7 Figure 3：MNIST 魯棒性比較（第二位）
+
+本節記錄 Figure 3 的 MNIST 子實驗復現結果。在固定隱私設定下，比較 **DP-BREM、DP-LFH、DP-FedSGD** 面對不同惡意客戶端比例時的模型準確率。第一位已完成 DP-BREM 無攻擊基準；第二位延伸執行其餘八組正式實驗，合計完成 9 個比較點。
+
+### 實際執行環境
+
+| 項目 | 設定 |
+|---|---|
+| 作業系統 | Windows |
+| Python 環境 | Repository-local `.venv` |
+| PyTorch | 2.7.1+cu128 |
+| torchvision | 0.22.1+cu128 |
+| Opacus | 1.6.0 |
+| 運算裝置 | NVIDIA GPU，程式輸出 `device: cuda` |
+
+### 實驗設定
+
+| 參數 | 設定 |
+|---|---|
+| Dataset | MNIST |
+| Client 數量 | 100 |
+| Client participation rate | 1.0 |
+| Training rounds | 1000 |
+| Seed | 1 |
+| Attack | IPM；無攻擊時使用 `no_attack` |
+| Byzantine Clients | `K = 0、20、30`，分別代表 0%、20%、30% |
+| Record sampling rate | 0.05 |
+| Noise multiplier | 0.06，對應論文設定約 epsilon = 3 |
+| Record clipping norm | 10 |
+| Client clipping norm | 1 |
+| Learning rate | 0.1，最終衰減比例 0.1 |
+| Momentum beta | DP-BREM／DP-LFH 為 0.9；DP-FedSGD 為 0 |
+
+三種方法的主要差異如下：
+
+- **DP-BREM**：`privacy-type=cdp`、`center_clip`，在伺服器聚合後加入雜訊。
+- **DP-LFH**：`privacy-type=ldp`、`center_clip`，由客戶端在本地更新加入雜訊。
+- **DP-FedSGD**：`privacy-type=cdp`、`direct_clip`，不使用 Client Momentum。
+
+### 執行方式
+
+在 Windows PowerShell 中執行：
+
+```powershell
+cd <repository-path>
+powershell -ExecutionPolicy Bypass -File ".\run-fig3-local.ps1"
+```
+
+腳本會依序執行尚未完成的正式案例。若對應的 `.p` 結果檔已存在，該案例會自動跳過，因此中斷後不必重跑已完成的組合。
+
+Windows 可能以紅字顯示以下訊息：
+
+```text
+Redirects are currently not supported in Windows or MacOs
+NativeCommandError
+```
+
+這是 PyTorch 將提示寫入標準錯誤串流所產生的 PowerShell 顯示問題，不代表訓練失敗。只要進度持續增加，最後出現 `saved:` 與 `Complete!`，結果即已正常保存。
+
+### Figure 3 復現結果
+
+`group_pct` 採用程式輸出的 `final_acc`，即 `t >= 0.9T` 的五個測試點平均準確率。`paper_estimate_pct` 是由論文 Figure 3 圖形讀取的近似值，不是作者提供的原始數據表。
+
+| Method | Byzantine Clients | Paper estimate | Group 7 | Difference | Drop from K=0 |
+|---|---:|---:|---:|---:|---:|
+| DP-BREM | 0% | 96.1% | **95.83%** | -0.30 pp | 0.00 pp |
+| DP-BREM | 20% | 92.2% | **87.17%** | -5.01 pp | 8.66 pp |
+| DP-BREM | 30% | 74.9% | **77.73%** | +2.84 pp | 18.10 pp |
+| DP-LFH | 0% | 93.3% | **93.36%** | +0.10 pp | 0.00 pp |
+| DP-LFH | 20% | 10.1% | **12.70%** | +2.61 pp | 80.66 pp |
+| DP-LFH | 30% | 11.4% | **9.82%** | -1.53 pp | 83.54 pp |
+| DP-FedSGD | 0% | 95.6% | **94.60%** | -0.98 pp | 0.00 pp |
+| DP-FedSGD | 20% | 83.8% | **78.58%** | -5.26 pp | 16.02 pp |
+| DP-FedSGD | 30% | 54.1% | **44.30%** | -9.75 pp | 50.30 pp |
+
+結果趨勢與論文一致：隨惡意客戶端比例增加，三種方法的準確率皆下降；其中 DP-BREM 在 `K=20` 與 `K=30` 下維持最高準確率，DP-LFH 在 IPM 攻擊下下降最明顯。
+
+### 結果檔案與交接方式
+
+| 路徑 | 用途 |
+|---|---|
+| `results/fig3/*.p` | 九組原始 pickle 結果，包含執行參數、測試準確率與 loss |
+| `results/fig3/comparison.csv` | 九組結果、論文估計值、差距及相對 K=0 的下降幅度 |
+| `results/fig3/comparison.png` | Figure 3 比較圖，可直接用於報告 |
+| `logs/*.log` | 每組正式訓練的參數、進度、準確率、訓練時間與保存紀錄 |
+| `run-fig3-local.ps1` | Windows 正式實驗隊列 |
+| `summarize-fig3.py` | 讀取 `.p`、重新產生 CSV 與比較圖 |
+
+如需重新整理圖表：
+
+```powershell
+.\.venv\Scripts\python.exe .\summarize-fig3.py
+```
+
+本節資料可直接交由第三位進行 Figure 4 與最終的論文原始成果對照分析。
