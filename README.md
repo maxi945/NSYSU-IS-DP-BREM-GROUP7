@@ -16,6 +16,7 @@
 | 正式訓練（T=1000） | 第 4 節。DP-BREM 無攻擊在 RTX 4050 Laptop 上跑了 **16 分鐘**，final accuracy **0.9583**，原文 Figure 3 約 0.96。 |
 | 結果存在哪 | `results/<figure>/<名稱>.p`，內容是 `[args, result]`。終端輸出存到 `logs/<名稱>.log`。讀取用 `python read_result.py <檔案>`，見第 5 節。 |
 | 核對 | `python sanity_check.py` 會用數值檢查資料載入、Eq.(10) 記錄層級裁剪、Eq.(11) 客戶端動量、Eq.(12) 中心化裁剪與加噪、Eq.(13) 更新，以及評估。目前 7/7 通過，見第 7 節。 |
+| **12/23 第三次報告** | **第 10 節**：每張圖表的指令、結果位置和目前數字；第一位代跑了哪些點；第二、三位還要跑的指令清單（`scripts/jobs_member2_1223.txt`、`scripts/jobs_member3_1223.txt`）；`scripts/plot.py` 出圖。 |
 
 ---
 
@@ -35,6 +36,7 @@
 | 新增 `privacy_calc.py` | 依論文 Theorem 1 換算 σ 和 ε | 核對加噪參數，第三位做 Figure 4 時也用得到。 |
 | 新增 `sanity_check.py` | 把 Algorithm 1 每一步和程式逐一做數值比對 | 見第 7 節。 |
 | 新增 `requirements.txt`、`.gitignore` | 固定套件版本；`data/` 不進 git | |
+| 新增 `scripts/`（12/20） | `run_queue.py`（排隊同時跑多個實驗）、`plot.py`（出圖和表）、`bench_table3.py`（Table 3 計時）、`draw_dpbrem_plus.py`（DP-BREM⁺ 流程圖）、三人的 `jobs_*.txt` | 12/23 報告用，見第 10 節。都只是呼叫或讀取原本的程式，不改演算法。`plot.py` 需要 matplotlib（已加進 `requirements.txt`）。 |
 
 ---
 
@@ -274,6 +276,8 @@ python main.py -D mnist --aggregate-method average --privacy-type ldp -sigma 0.0
 
 每個 process 大約佔 1.7 GB RAM（RSS）。4 個同時跑時，7.6 GB 中還剩 2.4 GB；GPU 記憶體最多用到 2.8 GB。**建議同時跑 3 個**，這台筆電大約每小時能完成 11 次 T=1000。
 
+> **12/20 補充**：上表是 12/7 機器還沒熱的時候量的。12/20 連續跑時，單跑會從 0.87 慢到約 1.0 秒/輪（筆電發熱），3 個同時跑時每個約 1.16–1.4 倍慢，**實際吞吐量約 2.1–2.6 倍**，不是 2.9 倍。排長時間的實驗時請用比較保守的數字；第 10 節有 48 次正式訓練的實際耗時。現在建議用 `scripts/run_queue.py` 排隊（見 10.6），它在 Windows 上也能用。
+
 ```bash
 # 例：Figure 3、DP-BREM、IPM，三個 δB 同時跑（在 repo 根目錄、已啟用 venv）
 mkdir -p logs
@@ -300,9 +304,125 @@ wait   # 或者關掉終端也沒關係（nohup），之後用 read_result.py �
 
 ## 9. 待第二位 / 第三位決定或核對的事項
 
+> **12/20 更新：以下三項都已決定。** DP-FedSGD 用 `-C 1`（第二位 12/8 的 Figure 3 就是這樣跑的）；seed 只用 1；12/23 的〈第三次報告指南〉選定 **IPM 和 MTB** 兩種攻擊。以下保留原本的討論備查。
+
 - **DP-FedSGD 的客戶端裁剪 C**：論文沒寫。可以用 `-C 1`，和 DP-BREM 的 C0 相同；或用程式預設 `-C 5`。選定後在結果表註明。
 - **Figure 3 / Figure 4 的 seed 數**：論文沒寫每點跑幾次，也沒寫有沒有平均。建議至少 seed 1；時間夠的話補 seed 2、3。
 - **攻擊的選擇**：Figure 3、Figure 4 各有 ALIE、IPM、LF、MTB 四個子圖。時間有限時先挑一個並在報告說明。建議選 IPM：原文三種方法的曲線明顯分開，而且比 MTB 快。ALIE 下 DP-BREM 和 DP-FedSGD 幾乎重疊，比較不出差異。
+
+---
+
+## 10. 12/23 第三次報告：第一位的實驗與工具（branch `member1-12/23`）
+
+範圍依〈12/23 第三次報告指南〉：第一位負責 Table 3、Table 4（MNIST 版）、Figure 5 的 ε=1 部分、`plot.py`、DP-BREM⁺ 流程圖和 Demo。
+Table 4 的 C=1 欄、Figure 5 的 R0=10 和 Demo 最後要開的 Figure 3 圖，會用到第二、三位的點。為了不被卡住，**第一位另外代跑了 Figure 3 還缺的 12 次和 Figure 4 的 2 次**（見 10.3）。
+全部用同一台 RTX 4050 Laptop、同一個 commit、`--seed 1`，參數照第 6 節；每條指令都明確寫了 `-C` 和 `-beta`。
+
+### 10.1 這個分支新增的東西
+
+| 路徑 | 內容 |
+|---|---|
+| `scripts/jobs_member1_1223.txt` | 第一位這次跑的 48 次正式訓練（每行一條 `main.py` 參數） |
+| `scripts/jobs_member2_1223.txt`、`scripts/jobs_member3_1223.txt` | **第二、三位還要跑的指令**，已扣掉第一位代跑的點（見 10.3） |
+| `scripts/run_queue.py` | 照 jobs 檔排隊，同時跑 N 個；已經有 `.p` 的會跳過，中斷後重跑同一條指令就會接著跑 |
+| `scripts/plot.py` | 讀 `results/*/*.p` 出 Figure 3/4/5 的圖、Table 3/4/5 的表和「原文／我們／差距」CSV |
+| `scripts/bench_table3.py` | Table 3：每輪每個 client 的執行時間 |
+| `scripts/draw_dpbrem_plus.py`、`docs/dpbrem_plus_flow.png` | DP-BREM⁺ 三階段流程圖（投影片第 9–10 頁用） |
+| `paper_values/` | 原文每張圖表的數值（圖是目測，約 ±0.02），`plot.py` 用它算差距 |
+| `results/fig3`、`fig4`、`fig5`、`table3`、`table4` | 結果檔；log 在 `logs/<資料夾>_<名稱>.log` |
+| `results/figures/`、`results/summary/` | `plot.py` 產生的圖和表 |
+| `results/fig3/*_sigma006_T1000_seed1.p` 和對應 log | 第二位 12/8 在 `figure3-results` 分支跑的 8 次，**原封不動複製過來**，讓這個分支能畫完整的 Figure 3。log 是 PowerShell 的 UTF-16 編碼，GitHub 會顯示成二進位，用 `iconv -f UTF-16 -t UTF-8` 可以讀。 |
+
+### 10.2 每張圖、每張表：設定、結果位置、狀態
+
+<!--STATUS-->
+
+### 10.3 第一位代跑的點（第二、三位不用再跑）
+
+| 原本負責 | 點 | 結果檔 | 為什麼先跑 |
+|---|---|---|---|
+| 第二位 | Figure 3 的 IPM δB=10%（3 種方法） | `results/fig3/*_ipm_K10_eps3_seed1.p` | IPM 子圖補齊 0/10/20/30%（Demo 要開這張圖）；DP-BREM 這點也是 Table 4 的 C=1 |
+| 第二位 | Figure 3 的 MTB δB=10/20/30%（3 種方法） | `results/fig3/*_mtb_K{10,20,30}_eps3_seed1.p` | MTB 子圖；DP-BREM K=10/20 也是 Table 4 的 C=1 |
+| 第三位 | Figure 4 的 ε=1、DP-BREM、IPM 和 MTB（K=30） | `results/fig4/dpbrem_{ipm,mtb}_K30_eps1_seed1.p` | 也是 Figure 5 ε=1、δB=30%、R0=10 的點 |
+
+所以**第二位只剩 Figure 5 的 ε=3（12 次）**，**第三位剩 Figure 4 的 14 次和 Table 5 的 12 次**，指令已經寫好：
+
+```bash
+# 在 repo 根目錄、已啟用 venv（Windows 用 .venv\Scripts\activate）
+python scripts/run_queue.py scripts/jobs_member2_1223.txt -j 3     # 第二位
+python scripts/run_queue.py scripts/jobs_member3_1223.txt -j 3     # 第三位
+python scripts/run_queue.py scripts/jobs_member3_1223.txt --dry-run   # 只列出還沒跑的
+```
+
+`-j` 是同時跑幾個：RAM 16 GB 以上可以用 3，8 GB 用 2。跑完把 `results/<資料夾>/*.p` 和 `logs/` 推上來，再執行 `python scripts/plot.py` 就會出完整的圖表。
+
+### 10.4 目前的結果（seed 1，`final_acc` = t ≥ 0.9T 的 5 個評估點平均）
+
+<!--RESULTS-->
+
+### 10.5 Table 3：執行時間
+
+<!--TABLE3-->
+
+### 10.6 工具怎麼用
+
+```bash
+source ~/.venvs/dpbrem/bin/activate        # 或 source .venv/bin/activate
+python scripts/run_queue.py scripts/jobs_member1_1223.txt -j 3   # 排隊跑；log 寫到 logs/<資料夾>_<名稱>.log
+python scripts/plot.py                                          # 出圖出表，最後列出還缺哪些點
+python scripts/bench_table3.py                                  # Table 3，約 35 分鐘，跑的時候不要開其他實驗
+python scripts/draw_dpbrem_plus.py                              # 重畫 docs/dpbrem_plus_flow.png
+```
+
+`plot.py` 的輸出：
+
+| 檔案 | 內容 |
+|---|---|
+| `results/figures/fig{3,4,5}_ours.png` | 只有我們的結果，版面和原文一樣，Y 軸 0–1。投影片右邊「Ours」用這張 |
+| `results/figures/fig{3,4,5}_compare.png` | 我們（實線、實心點）和原文（虛線、空心點）畫在一起，同一個方法同一個顏色 |
+| `results/summary/fig{3,4,5}_compare.csv`、`comparison_all.csv` | 每一點的原文值、我們的值、差距、是否在 ±0.03 內（給第三位做總對照表） |
+| `results/summary/table{3,4,5}.md`、`.csv` | 表格；每列最佳值是粗體 |
+| `results/summary/all_runs.csv` | 每個 `.p` 一行 |
+
+- 三種方法在所有圖上固定顏色和標記：DP-BREM 藍色圓點、DP-FedSGD 橘色方塊、DP-LFH 綠色三角形。Figure 5 只有 DP-BREM，所以改用顏色深淺表示 δB（淺藍 20%、深藍 30%）。
+- `plot.py` 用 `.p` 裡存的參數判斷是哪一點，不看檔名，所以第二位的 `..._sigma006_T1000_seed1.p` 和我們的 `..._eps3_seed1.p` 都能讀。同一個設定有多個 seed 時，會畫平均值，標題會寫 seed 數。
+- `.p` 是 pickle，讀別人的檔案理論上可能執行任意程式。`plot.py` 只允許建立 `argparse.Namespace` 和 numpy 陣列，其他一律拒絕。
+
+### 10.7 實際耗時
+
+<!--TIMING-->
+
+### 10.8 Demo 腳本（第一位，2 分 30 秒）
+
+設定：DP-BREM、IPM、K=20、ε=3、T=100（約 2 分鐘）。
+
+```bash
+source ~/.venvs/dpbrem/bin/activate
+cd NSYSU-IS-DP-BREM-GROUP7
+# 0:00 貼上這條並執行
+python main.py -D mnist --aggregate-method average --privacy-type cdp -sigma 0.06 -R 10 \
+  --client-clip-type center_clip -C 1 -beta 0.9 --attack-type ipm -K 20 -T 100 --seed 1 \
+  --show-iter-acc --filename results/demo/dpbrem_ipm_K20_eps3_T100_seed1.p
+# 1:20 訓練結束後
+python read_result.py results/demo/dpbrem_ipm_K20_eps3_T100_seed1.p --no-curve
+# 1:50 時間夠就現場跑（約 1 分鐘），不夠就用截圖
+python sanity_check.py
+# 最後打開 results/figures/fig3_compare.png（或 fig3_ours.png）
+```
+
+<!--DEMO-->
+
+### 10.9 DP-BREM⁺（投影片第 9–10 頁）
+
+![DP-BREM+ three-phase protocol](docs/dpbrem_plus_flow.png)
+
+- **為什麼要 DP-BREM⁺**：DP-BREM 假設伺服器可信，伺服器會看到每個 client 的動量。DP-BREM⁺ 假設伺服器在隱私上是惡意的，client 也有少數是惡意的，但它算出來的仍然是 Eq.(12) 的 Σ Clip_C(m̄ᵢ − m̃ₜ₋₁) + N(0, R²σ²I)，所以隱私和魯棒性保證都和 DP-BREM 一樣。
+- **Phase 1 安全輸入驗證（EIFFeL）**：client 把 zᵢ = Clip_C(m̄ᵢ − m̃ₜ₋₁) 和「zᵢ 合法」的證明用 Shamir 秘密分享分給其他 client；其他 client 在分享值上算出證明摘要交給伺服器；伺服器重建摘要並檢查 Valid(zᵢ) = (‖zᵢ‖ ≤ C)，得到合法輸入集合 I_Valid。伺服器全程看不到 zᵢ 本身。
+- **Phase 2 安全噪音產生**：每個 client 產生 l 個隨機位元並分享出去，全部 XOR 起來就是一個 [0,1] 均勻亂數的二進位小數；再用 MPC 做 Box–Muller 轉換，a = √(−2 ln u)·cos 2πv、b = √(−2 ln u)·sin 2πv，乘上 Rσ。最後每個 client 拿到的只是高斯噪音 ξ 的一份分享值，沒有人知道或能控制 ξ。
+- **Phase 3 合併**：因為 Shamir 分享是線性的，每個 client 在本地把合法輸入的分享值和噪音的分享值加起來交給伺服器，伺服器只重建出 Σ zᵢ + ξ。
+- **複雜度**（原文 Sec. 5.2）：有輸入驗證的安全聚合每個 client O(mnd)、伺服器 O(n² + md·min{n, m²})；安全噪音產生全部 client 合計 O(mnd)。n 是 client 數，m 是惡意 client 數，d 是模型維度。
+- **為什麼原文沒有另外做實驗**：DP-BREM⁺ 算出的聚合值和噪音分布都和 DP-BREM 相同，訓練出的模型分布一樣，所以準確率就是 DP-BREM 的結果；差別只在密碼協定的成本。
+
 
 ---
 ---

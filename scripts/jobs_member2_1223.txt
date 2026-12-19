@@ -1,0 +1,17 @@
+# (group7) Paper MNIST setting (Appendix E): n=100, T=1000, p=0.05, lr 0.1->0.01, R0=10, C0=1, beta=0.9; seed 1.
+# Member 2, 12/23 report: Figure 5, eps=3 (sigma 0.06), DP-BREM, R0 = 3/5/15 (12 runs).
+# R0=10 at eps=3 is Figure 3 (results/fig3). Member 1 already ran every missing Figure 3 point.
+#   python scripts/run_queue.py scripts/jobs_member2_1223.txt -j 3
+
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 3 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_mtb_K30_eps3_R3_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 5 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_mtb_K30_eps3_R5_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 15 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_mtb_K30_eps3_R15_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 3 --attack-type mtb -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_mtb_K20_eps3_R3_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 5 --attack-type mtb -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_mtb_K20_eps3_R5_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 15 --attack-type mtb -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_mtb_K20_eps3_R15_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 3 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_ipm_K30_eps3_R3_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 5 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_ipm_K30_eps3_R5_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 15 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_ipm_K30_eps3_R15_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 3 --attack-type ipm -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_ipm_K20_eps3_R3_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 5 --attack-type ipm -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_ipm_K20_eps3_R5_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.06 -R 15 --attack-type ipm -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/fig5/dpbrem_ipm_K20_eps3_R15_seed1.p
