@@ -9,3 +9,5 @@ numpy==2.4.6
 scipy==1.17.1
 tqdm==4.70.1
 pyyaml==6.0.4
+# (group7) only for scripts/plot.py and scripts/draw_dpbrem_plus.py (training does not need it); added 2026-12-20
+matplotlib==3.11.2

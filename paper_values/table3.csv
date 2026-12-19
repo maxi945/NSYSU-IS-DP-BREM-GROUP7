@@ -1,0 +1,13 @@
+batch,setting,ms_per_client_round
+30,Baseline (FedSGD),11.8
+30,FedSGD+DP (efficient),13.31
+30,DP-BREM (DP+robust),13.72
+30,FedSGD+DP (inefficient),41.06
+60,Baseline (FedSGD),18.23
+60,FedSGD+DP (efficient),19.79
+60,DP-BREM (DP+robust),20.27
+60,FedSGD+DP (inefficient),76.7
+120,Baseline (FedSGD),31.22
+120,FedSGD+DP (efficient),33.18
+120,DP-BREM (DP+robust),33.7
+120,FedSGD+DP (inefficient),149.32
