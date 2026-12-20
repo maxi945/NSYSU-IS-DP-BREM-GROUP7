@@ -540,6 +540,19 @@ python scripts/draw_dpbrem_plus.py                              # 重畫 docs/dp
 
 設定：DP-BREM、IPM、K=20（δB=20%）、σ=0.06、T=100。12/20 彩排時訓練本身花 **130 秒**，加上載入約 2 分 20 秒。
 
+**用 `./run.sh` 跑最簡單**。它會先印出每一步要執行的指令，按 Enter 才執行，錄影時可以自己控制節奏：
+
+| 指令 | 用途 |
+|---|---|
+| `./run.sh` | 正式 Demo：訓練 → `read_result.py` → `sanity_check.py`（可輸入 `s` 改看彩排紀錄）→ 對照表那一格 → 打開 `fig3_compare.png` |
+| `./run.sh --auto` | 不暫停一路跑完，錄備用影片時用 |
+| `./run.sh --backup` | 不訓練，改秀 12/20 彩排的 log 和 `.p`。現場跑不動時用 |
+| `./run.sh -T 4 --auto --no-open` | 只跑 4 輪，約 30 秒，用來測試腳本 |
+
+現場跑出來的檔案寫到 `results/demo/live/` 和 `logs/demo_live_*.log`，已經列在 `.gitignore`。在 WSL 上，圖片用 Windows 的預設看圖程式打開。
+
+下面是 `run.sh` 實際執行的指令，不用腳本時照著手動貼上：
+
 ```bash
 source ~/.venvs/dpbrem/bin/activate
 cd NSYSU-IS-DP-BREM-GROUP7

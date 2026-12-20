@@ -5,3 +5,6 @@ __pycache__/
 # short smoke-test runs are not shared; formal results/ and logs/ can be committed
 results/smoke/
 logs/smoke_*
+# live demo runs (./run.sh)
+results/demo/live/
+logs/demo_live_*
