@@ -128,13 +128,11 @@ def byzantine_MTB_minmax(client_momentums, attacker, args):
 
 
     # Step 2. compute max distance 
-    num_updates = len(all_updates)
-    distances = []
-    for i in range(num_updates):
-        for j in range(num_updates):
-            if i != j:
-                distances.append(get_list_diff_norm(all_updates[i], all_updates[j]))
-    max_distance = max(distances)
+    # (group7) vectorised: same distances as the original pairwise loop over get_list_diff_norm,
+    # computed on one flattened matrix instead of ~n^2 separate .item() calls (MTB was the bottleneck).
+    flat = torch.stack([torch.cat([p.reshape(-1) for p in u]) for u in all_updates])
+    num_updates = flat.shape[0]
+    max_distance = max(torch.linalg.norm(flat - flat[i], dim=1).max().item() for i in range(num_updates))
 
     
     # Step 3. compute gamma
@@ -144,9 +142,8 @@ def byzantine_MTB_minmax(client_momentums, attacker, args):
     threshold_diff = 1e-5
     while np.abs(gamma_succ - gamma) > threshold_diff:
         bad_update = get_bad_update(update_mean, deviation, gamma)
-        distances = [get_list_diff_norm(bad_update, update) for update in all_updates]
-        
-        if max(distances) <= max_distance:
+        bad_flat = torch.cat([p.reshape(-1) for p in bad_update])
+        if torch.linalg.norm(flat - bad_flat, dim=1).max().item() <= max_distance:
             gamma_succ = gamma
             gamma = gamma + gamma_fail / 2
         else:
