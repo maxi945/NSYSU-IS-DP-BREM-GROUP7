@@ -1,5 +1,6 @@
 # (group7) Paper MNIST setting (Appendix E): n=100, T=1000, p=0.05, lr 0.1->0.01, R0=10, C0=1, beta=0.9; seed 1.
 # Member 3, 12/23 report: Figure 4 (deltaB=30%, K=30) 14 runs + Table 5 (MTB, eps=3) 12 runs.
+# Order = priority if time is short (README section 11): Figure 4 eps=1 and eps=inf first, then eps=8, then Table 5.
 # Already done: eps=3 = Figure 3 K=30; eps=1 DP-BREM (member 1, results/fig4); eps=inf DP-LFH = DP-BREM (sigma 0).
 #   python scripts/run_queue.py scripts/jobs_member3_1223.txt -j 3
 
@@ -8,16 +9,16 @@
 -D mnist --aggregate-method average --privacy-type ldp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.15 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dplfh_ipm_K30_eps1_seed1.p
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0.15 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_mtb_K30_eps1_seed1.p
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0.15 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_ipm_K30_eps1_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpbrem_mtb_K30_epsinf_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpbrem_ipm_K30_epsinf_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_mtb_K30_epsinf_seed1.p
+-D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_ipm_K30_epsinf_seed1.p
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.029 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpbrem_mtb_K30_eps8_seed1.p
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.029 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpbrem_ipm_K30_eps8_seed1.p
 -D mnist --aggregate-method average --privacy-type ldp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.029 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dplfh_mtb_K30_eps8_seed1.p
 -D mnist --aggregate-method average --privacy-type ldp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.029 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dplfh_ipm_K30_eps8_seed1.p
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0.029 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_mtb_K30_eps8_seed1.p
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0.029 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_ipm_K30_eps8_seed1.p
--D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpbrem_mtb_K30_epsinf_seed1.p
--D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpbrem_ipm_K30_epsinf_seed1.p
--D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0 -R 10 --attack-type mtb -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_mtb_K30_epsinf_seed1.p
--D mnist --aggregate-method average --privacy-type cdp --client-clip-type direct_clip -C 1 -beta 0 -sigma 0 -R 10 --attack-type ipm -K 30 -T 1000 --seed 1 --show-iter-acc --filename results/fig4/dpfedsgd_ipm_K30_epsinf_seed1.p
 
 # Table 5: sigma depends on q so that eps stays 3 (python privacy_calc.py --eps 3 -q <q>); q=1 is Figure 3
 -D mnist --aggregate-method average --privacy-type cdp --client-clip-type center_clip -C 1 -beta 0.9 -sigma 0.049 -R 10 -q 0.8 --attack-type mtb -K 20 -T 1000 --seed 1 --show-iter-acc --filename results/table5/dpbrem_mtb_K20_eps3_q0.8_seed1.p

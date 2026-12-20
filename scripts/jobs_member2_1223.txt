@@ -1,3 +1,4 @@
+# 12/20: DONE by member 2 on branch figure3-results (files results/fig5/dpbrem_*_K*_R*_eps3_seed1.p). Do not run again; see README section 11.
 # (group7) Paper MNIST setting (Appendix E): n=100, T=1000, p=0.05, lr 0.1->0.01, R0=10, C0=1, beta=0.9; seed 1.
 # Member 2, 12/23 report: Figure 5, eps=3 (sigma 0.06), DP-BREM, R0 = 3/5/15 (12 runs).
 # R0=10 at eps=3 is Figure 3 (results/fig3). Member 1 already ran every missing Figure 3 point.
