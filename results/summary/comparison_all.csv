@@ -1,0 +1,81 @@
+﻿figure,setting,x,paper,ours,diff,within_0.03,seeds,files
+Fig 3,"IPM, DP-BREM, eps=3",deltaB=0%,0.96,0.9583,-0.0017,True,1,results/fig3/dpbrem_noattack_eps3_seed1.p
+Fig 3,"IPM, DP-BREM, eps=3",deltaB=10%,0.94,0.9471,0.0071,True,1,results/fig3/dpbrem_ipm_K10_eps3_seed1.p
+Fig 3,"IPM, DP-BREM, eps=3",deltaB=20%,0.92,0.8717,-0.0483,False,1,results/fig3/dpbrem_ipm_K20_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-BREM, eps=3",deltaB=30%,0.75,0.7773,0.0273,True,1,results/fig3/dpbrem_ipm_K30_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-FedSGD, eps=3",deltaB=0%,0.96,0.946,-0.014,True,1,results/fig3/dpfedsgd_no_attack_K0_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-FedSGD, eps=3",deltaB=10%,0.92,0.9201,0.0001,True,1,results/fig3/dpfedsgd_ipm_K10_eps3_seed1.p
+Fig 3,"IPM, DP-FedSGD, eps=3",deltaB=20%,0.84,0.7858,-0.0542,False,1,results/fig3/dpfedsgd_ipm_K20_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-FedSGD, eps=3",deltaB=30%,0.54,0.443,-0.097,False,1,results/fig3/dpfedsgd_ipm_K30_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-LFH, eps=3",deltaB=0%,0.94,0.9336,-0.0064,True,1,results/fig3/dplfh_no_attack_K0_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-LFH, eps=3",deltaB=10%,0.1,0.2526,0.1526,False,1,results/fig3/dplfh_ipm_K10_eps3_seed1.p
+Fig 3,"IPM, DP-LFH, eps=3",deltaB=20%,0.1,0.127,0.027,True,1,results/fig3/dplfh_ipm_K20_sigma006_T1000_seed1.p
+Fig 3,"IPM, DP-LFH, eps=3",deltaB=30%,0.11,0.0982,-0.0118,True,1,results/fig3/dplfh_ipm_K30_sigma006_T1000_seed1.p
+Fig 3,"MTB, DP-BREM, eps=3",deltaB=0%,0.96,0.9583,-0.0017,True,1,results/fig3/dpbrem_noattack_eps3_seed1.p
+Fig 3,"MTB, DP-BREM, eps=3",deltaB=10%,0.95,0.9509,0.0009,True,1,results/fig3/dpbrem_mtb_K10_eps3_seed1.p
+Fig 3,"MTB, DP-BREM, eps=3",deltaB=20%,0.9,0.9358,0.0358,False,1,results/fig3/dpbrem_mtb_K20_eps3_seed1.p
+Fig 3,"MTB, DP-BREM, eps=3",deltaB=30%,0.7,0.5009,-0.1991,False,1,results/fig3/dpbrem_mtb_K30_eps3_seed1.p
+Fig 3,"MTB, DP-FedSGD, eps=3",deltaB=0%,0.96,0.946,-0.014,True,1,results/fig3/dpfedsgd_no_attack_K0_sigma006_T1000_seed1.p
+Fig 3,"MTB, DP-FedSGD, eps=3",deltaB=10%,0.91,0.9277,0.0177,True,1,results/fig3/dpfedsgd_mtb_K10_eps3_seed1.p
+Fig 3,"MTB, DP-FedSGD, eps=3",deltaB=20%,0.83,0.8831,0.0531,False,1,results/fig3/dpfedsgd_mtb_K20_eps3_seed1.p
+Fig 3,"MTB, DP-FedSGD, eps=3",deltaB=30%,0.37,0.3808,0.0108,True,1,results/fig3/dpfedsgd_mtb_K30_eps3_seed1.p
+Fig 3,"MTB, DP-LFH, eps=3",deltaB=0%,0.93,0.9336,0.0036,True,1,results/fig3/dplfh_no_attack_K0_sigma006_T1000_seed1.p
+Fig 3,"MTB, DP-LFH, eps=3",deltaB=10%,0.07,0.0926,0.0226,True,1,results/fig3/dplfh_mtb_K10_eps3_seed1.p
+Fig 3,"MTB, DP-LFH, eps=3",deltaB=20%,0.07,0.1506,0.0806,False,1,results/fig3/dplfh_mtb_K20_eps3_seed1.p
+Fig 3,"MTB, DP-LFH, eps=3",deltaB=30%,0.05,0.1153,0.0653,False,1,results/fig3/dplfh_mtb_K30_eps3_seed1.p
+Fig 4,"IPM, DP-BREM, deltaB=30%",eps=1,0.55,0.5302,-0.0198,True,1,results/fig4/dpbrem_ipm_K30_eps1_seed1.p
+Fig 4,"IPM, DP-BREM, deltaB=30%",eps=3,0.75,0.7773,0.0273,True,1,results/fig3/dpbrem_ipm_K30_sigma006_T1000_seed1.p
+Fig 4,"IPM, DP-BREM, deltaB=30%",eps=8,0.76,,,,0,
+Fig 4,"IPM, DP-BREM, deltaB=30%",eps=inf,0.75,,,,0,
+Fig 4,"IPM, DP-FedSGD, deltaB=30%",eps=1,0.47,,,,0,
+Fig 4,"IPM, DP-FedSGD, deltaB=30%",eps=3,0.54,0.443,-0.097,False,1,results/fig3/dpfedsgd_ipm_K30_sigma006_T1000_seed1.p
+Fig 4,"IPM, DP-FedSGD, deltaB=30%",eps=8,0.54,,,,0,
+Fig 4,"IPM, DP-FedSGD, deltaB=30%",eps=inf,0.54,,,,0,
+Fig 4,"IPM, DP-LFH, deltaB=30%",eps=1,0.11,,,,0,
+Fig 4,"IPM, DP-LFH, deltaB=30%",eps=3,0.11,0.0982,-0.0118,True,1,results/fig3/dplfh_ipm_K30_sigma006_T1000_seed1.p
+Fig 4,"IPM, DP-LFH, deltaB=30%",eps=8,0.1,,,,0,
+Fig 4,"IPM, DP-LFH, deltaB=30% (= DP-BREM, sigma=0)",eps=inf,0.79,,,,0,
+Fig 4,"MTB, DP-BREM, deltaB=30%",eps=1,0.58,0.3358,-0.2442,False,1,results/fig4/dpbrem_mtb_K30_eps1_seed1.p
+Fig 4,"MTB, DP-BREM, deltaB=30%",eps=3,0.7,0.5009,-0.1991,False,1,results/fig3/dpbrem_mtb_K30_eps3_seed1.p
+Fig 4,"MTB, DP-BREM, deltaB=30%",eps=8,0.7,,,,0,
+Fig 4,"MTB, DP-BREM, deltaB=30%",eps=inf,0.71,,,,0,
+Fig 4,"MTB, DP-FedSGD, deltaB=30%",eps=1,0.31,,,,0,
+Fig 4,"MTB, DP-FedSGD, deltaB=30%",eps=3,0.37,0.3808,0.0108,True,1,results/fig3/dpfedsgd_mtb_K30_eps3_seed1.p
+Fig 4,"MTB, DP-FedSGD, deltaB=30%",eps=8,0.37,,,,0,
+Fig 4,"MTB, DP-FedSGD, deltaB=30%",eps=inf,0.47,,,,0,
+Fig 4,"MTB, DP-LFH, deltaB=30%",eps=1,0.04,,,,0,
+Fig 4,"MTB, DP-LFH, deltaB=30%",eps=3,0.05,0.1153,0.0653,False,1,results/fig3/dplfh_mtb_K30_eps3_seed1.p
+Fig 4,"MTB, DP-LFH, deltaB=30%",eps=8,0.09,,,,0,
+Fig 4,"MTB, DP-LFH, deltaB=30% (= DP-BREM, sigma=0)",eps=inf,0.71,,,,0,
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=30%",R0=3,0.55,0.5044,-0.0456,False,1,results/fig5/dpbrem_ipm_K30_eps1_R3_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=30%",R0=5,0.51,0.6019,0.0919,False,1,results/fig5/dpbrem_ipm_K30_eps1_R5_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=30%",R0=10,0.39,0.5302,0.1402,False,1,results/fig4/dpbrem_ipm_K30_eps1_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=30%",R0=15,0.15,0.1891,0.0391,False,1,results/fig5/dpbrem_ipm_K30_eps1_R15_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=20%",R0=3,0.7,0.7177,0.0177,True,1,results/fig5/dpbrem_ipm_K20_eps1_R3_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=20%",R0=5,0.78,0.7928,0.0128,True,1,results/fig5/dpbrem_ipm_K20_eps1_R5_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=20%",R0=10,0.8,0.7721,-0.0279,True,1,results/fig5/dpbrem_ipm_K20_eps1_R10_seed1.p
+Fig 5,"IPM, DP-BREM, eps=1, deltaB=20%",R0=15,0.54,0.5261,-0.0139,True,1,results/fig5/dpbrem_ipm_K20_eps1_R15_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=30%",R0=3,0.4,0.472,0.072,False,1,results/fig5/dpbrem_mtb_K30_eps1_R3_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=30%",R0=5,0.58,0.5525,-0.0275,True,1,results/fig5/dpbrem_mtb_K30_eps1_R5_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=30%",R0=10,0.57,0.3358,-0.2342,False,1,results/fig4/dpbrem_mtb_K30_eps1_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=30%",R0=15,0.11,0.1696,0.0596,False,1,results/fig5/dpbrem_mtb_K30_eps1_R15_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=20%",R0=3,0.74,0.8111,0.0711,False,1,results/fig5/dpbrem_mtb_K20_eps1_R3_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=20%",R0=5,0.89,0.8906,0.0006,True,1,results/fig5/dpbrem_mtb_K20_eps1_R5_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=20%",R0=10,0.8,0.8853,0.0853,False,1,results/fig5/dpbrem_mtb_K20_eps1_R10_seed1.p
+Fig 5,"MTB, DP-BREM, eps=1, deltaB=20%",R0=15,0.67,0.7071,0.0371,False,1,results/fig5/dpbrem_mtb_K20_eps1_R15_seed1.p
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=30%",R0=3,0.59,,,,0,
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=30%",R0=5,0.67,,,,0,
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=30%",R0=10,0.75,0.7773,0.0273,True,1,results/fig3/dpbrem_ipm_K30_sigma006_T1000_seed1.p
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=30%",R0=15,0.78,,,,0,
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=20%",R0=3,0.74,,,,0,
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=20%",R0=5,0.84,,,,0,
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=20%",R0=10,0.92,0.8717,-0.0483,False,1,results/fig3/dpbrem_ipm_K20_sigma006_T1000_seed1.p
+Fig 5,"IPM, DP-BREM, eps=3, deltaB=20%",R0=15,0.94,,,,0,
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=30%",R0=3,0.43,,,,0,
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=30%",R0=5,0.61,,,,0,
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=30%",R0=10,0.7,0.5009,-0.1991,False,1,results/fig3/dpbrem_mtb_K30_eps3_seed1.p
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=30%",R0=15,0.7,,,,0,
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=20%",R0=3,0.75,,,,0,
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=20%",R0=5,0.88,,,,0,
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=20%",R0=10,0.9,0.9358,0.0358,False,1,results/fig3/dpbrem_mtb_K20_eps3_seed1.p
+Fig 5,"MTB, DP-BREM, eps=3, deltaB=20%",R0=15,0.91,,,,0,

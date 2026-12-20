@@ -1,0 +1,4 @@
+﻿deltaB_pct,ours_q1,ours_q0.8,ours_q0.6,ours_q0.4,ours_q0.2,best_q_ours,best_q_paper_cifar10,paper_cifar10_q1,paper_cifar10_q0.8,paper_cifar10_q0.6,paper_cifar10_q0.4,paper_cifar10_q0.2
+0,0.9583,,,,,1.0,0.8,0.503,0.525,0.504,0.491,0.485
+10,0.9509,,,,,1.0,0.6,0.435,0.434,0.465,0.449,0.438
+20,0.9358,,,,,1.0,0.4,0.255,0.284,0.297,0.328,0.241
