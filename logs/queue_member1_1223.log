@@ -1,0 +1,99 @@
+12-20 04:41:17 48 jobs, 0 already done, 48 to run, 3 at a time
+12-20 04:41:17 start  results/fig3/dpbrem_mtb_K30_eps3_seed1.p
+12-20 04:41:17 start  results/fig3/dplfh_mtb_K30_eps3_seed1.p
+12-20 04:41:17 start  results/fig3/dpfedsgd_mtb_K30_eps3_seed1.p
+12-20 05:15:17 done   results/fig3/dpfedsgd_mtb_K30_eps3_seed1.p  final_acc=0.3808  (34.0 min)
+12-20 05:15:17 start  results/fig4/dpbrem_mtb_K30_eps1_seed1.p
+12-20 05:15:37 done   results/fig3/dpbrem_mtb_K30_eps3_seed1.p  final_acc=0.5009  (34.3 min)
+12-20 05:15:37 start  results/fig3/dpbrem_mtb_K20_eps3_seed1.p
+12-20 05:17:42 done   results/fig3/dplfh_mtb_K30_eps3_seed1.p  final_acc=0.1153  (36.4 min)
+12-20 05:17:42 start  results/fig3/dplfh_mtb_K20_eps3_seed1.p
+12-20 05:44:48 done   results/fig3/dpbrem_mtb_K20_eps3_seed1.p  final_acc=0.9358  (29.2 min)
+12-20 05:44:48 start  results/fig3/dpfedsgd_mtb_K20_eps3_seed1.p
+12-20 05:49:33 done   results/fig3/dplfh_mtb_K20_eps3_seed1.p  final_acc=0.1506  (31.8 min)
+12-20 05:49:33 start  results/fig3/dpbrem_mtb_K10_eps3_seed1.p
+12-20 05:51:13 done   results/fig4/dpbrem_mtb_K30_eps1_seed1.p  final_acc=0.3358  (35.9 min)
+12-20 05:51:13 start  results/fig3/dplfh_mtb_K10_eps3_seed1.p
+12-20 06:11:28 done   results/fig3/dpfedsgd_mtb_K20_eps3_seed1.p  final_acc=0.8831  (26.7 min)
+12-20 06:11:28 start  results/fig3/dpfedsgd_mtb_K10_eps3_seed1.p
+12-20 06:12:43 done   results/fig3/dpbrem_mtb_K10_eps3_seed1.p  final_acc=0.9509  (23.2 min)
+12-20 06:12:43 start  results/fig3/dpbrem_ipm_K10_eps3_seed1.p
+12-20 06:15:13 done   results/fig3/dplfh_mtb_K10_eps3_seed1.p  final_acc=0.0926  (24.0 min)
+12-20 06:15:13 start  results/fig3/dplfh_ipm_K10_eps3_seed1.p
+12-20 06:30:53 done   results/fig3/dpbrem_ipm_K10_eps3_seed1.p  final_acc=0.9471  (18.2 min)
+12-20 06:30:53 start  results/fig3/dpfedsgd_ipm_K10_eps3_seed1.p
+12-20 06:32:03 done   results/fig3/dpfedsgd_mtb_K10_eps3_seed1.p  final_acc=0.9277  (20.6 min)
+12-20 06:32:03 start  results/fig4/dpbrem_ipm_K30_eps1_seed1.p
+12-20 06:35:33 done   results/fig3/dplfh_ipm_K10_eps3_seed1.p  final_acc=0.2526  (20.3 min)
+12-20 06:35:33 start  results/fig5/dpbrem_mtb_K30_eps1_R3_seed1.p
+12-20 06:50:04 done   results/fig3/dpfedsgd_ipm_K10_eps3_seed1.p  final_acc=0.9201  (19.2 min)
+12-20 06:50:04 start  results/fig5/dpbrem_mtb_K30_eps1_R5_seed1.p
+12-20 06:51:39 done   results/fig4/dpbrem_ipm_K30_eps1_seed1.p  final_acc=0.5302  (19.6 min)
+12-20 06:51:39 start  results/fig5/dpbrem_mtb_K30_eps1_R15_seed1.p
+12-20 07:08:09 done   results/fig5/dpbrem_mtb_K30_eps1_R3_seed1.p  final_acc=0.4720  (32.6 min)
+12-20 07:08:09 start  results/fig5/dpbrem_mtb_K20_eps1_R3_seed1.p
+12-20 07:23:39 done   results/fig5/dpbrem_mtb_K30_eps1_R5_seed1.p  final_acc=0.5525  (33.6 min)
+12-20 07:23:39 start  results/fig5/dpbrem_mtb_K20_eps1_R5_seed1.p
+12-20 07:24:24 done   results/fig5/dpbrem_mtb_K30_eps1_R15_seed1.p  final_acc=0.1696  (32.8 min)
+12-20 07:24:24 start  results/fig5/dpbrem_mtb_K20_eps1_R10_seed1.p
+12-20 07:34:34 done   results/fig5/dpbrem_mtb_K20_eps1_R3_seed1.p  final_acc=0.8111  (26.4 min)
+12-20 07:34:34 start  results/fig5/dpbrem_mtb_K20_eps1_R15_seed1.p
+12-20 07:50:30 done   results/fig5/dpbrem_mtb_K20_eps1_R5_seed1.p  final_acc=0.8906  (26.8 min)
+12-20 07:50:30 start  results/fig5/dpbrem_ipm_K30_eps1_R3_seed1.p
+12-20 07:52:10 done   results/fig5/dpbrem_mtb_K20_eps1_R10_seed1.p  final_acc=0.8853  (27.8 min)
+12-20 07:52:10 start  results/fig5/dpbrem_ipm_K30_eps1_R5_seed1.p
+12-20 08:01:45 done   results/fig5/dpbrem_mtb_K20_eps1_R15_seed1.p  final_acc=0.7071  (27.2 min)
+12-20 08:01:45 start  results/fig5/dpbrem_ipm_K30_eps1_R15_seed1.p
+12-20 08:09:55 done   results/fig5/dpbrem_ipm_K30_eps1_R3_seed1.p  final_acc=0.5044  (19.4 min)
+12-20 08:09:55 start  results/fig5/dpbrem_ipm_K20_eps1_R3_seed1.p
+12-20 08:10:55 done   results/fig5/dpbrem_ipm_K30_eps1_R5_seed1.p  final_acc=0.6019  (18.8 min)
+12-20 08:10:55 start  results/fig5/dpbrem_ipm_K20_eps1_R5_seed1.p
+12-20 08:21:10 done   results/fig5/dpbrem_ipm_K30_eps1_R15_seed1.p  final_acc=0.1891  (19.4 min)
+12-20 08:21:11 start  results/fig5/dpbrem_ipm_K20_eps1_R10_seed1.p
+12-20 08:28:26 done   results/fig5/dpbrem_ipm_K20_eps1_R3_seed1.p  final_acc=0.7177  (18.5 min)
+12-20 08:28:26 start  results/fig5/dpbrem_ipm_K20_eps1_R15_seed1.p
+12-20 08:29:41 done   results/fig5/dpbrem_ipm_K20_eps1_R5_seed1.p  final_acc=0.7928  (18.8 min)
+12-20 08:29:41 start  results/table4/dpbrem_mtb_K20_eps3_C0.5_seed1.p
+12-20 08:40:21 done   results/fig5/dpbrem_ipm_K20_eps1_R10_seed1.p  final_acc=0.7721  (19.2 min)
+12-20 08:40:21 start  results/table4/dpbrem_mtb_K20_eps3_C2_seed1.p
+12-20 08:49:16 done   results/fig5/dpbrem_ipm_K20_eps1_R15_seed1.p  final_acc=0.5261  (20.8 min)
+12-20 08:49:16 start  results/table4/dpbrem_mtb_K20_eps3_C3_seed1.p
+12-20 08:56:06 done   results/table4/dpbrem_mtb_K20_eps3_C0.5_seed1.p  final_acc=0.9267  (26.4 min)
+12-20 08:56:06 start  results/table4/dpbrem_mtb_K20_eps3_C4_seed1.p
+12-20 09:07:32 done   results/table4/dpbrem_mtb_K20_eps3_C2_seed1.p  final_acc=0.9316  (27.2 min)
+12-20 09:07:32 start  results/table4/dpbrem_mtb_K10_eps3_C0.5_seed1.p
+12-20 09:15:37 done   results/table4/dpbrem_mtb_K20_eps3_C3_seed1.p  final_acc=0.9295  (26.3 min)
+12-20 09:15:37 start  results/table4/dpbrem_mtb_K10_eps3_C2_seed1.p
+12-20 09:21:57 done   results/table4/dpbrem_mtb_K20_eps3_C4_seed1.p  final_acc=0.9307  (25.8 min)
+12-20 09:21:57 start  results/table4/dpbrem_mtb_K10_eps3_C3_seed1.p
+12-20 09:29:32 done   results/table4/dpbrem_mtb_K10_eps3_C0.5_seed1.p  final_acc=0.9505  (22.0 min)
+12-20 09:29:32 start  results/table4/dpbrem_mtb_K10_eps3_C4_seed1.p
+12-20 09:37:12 done   results/table4/dpbrem_mtb_K10_eps3_C2_seed1.p  final_acc=0.9501  (21.6 min)
+12-20 09:37:12 start  results/table4/dpbrem_noattack_eps3_C0.5_seed1.p
+12-20 09:43:32 done   results/table4/dpbrem_mtb_K10_eps3_C3_seed1.p  final_acc=0.9501  (21.6 min)
+12-20 09:43:32 start  results/table4/dpbrem_ipm_K10_eps3_C0.5_seed1.p
+12-20 09:51:18 done   results/table4/dpbrem_mtb_K10_eps3_C4_seed1.p  final_acc=0.9501  (21.8 min)
+12-20 09:51:18 start  results/table4/dpbrem_ipm_K20_eps3_C0.5_seed1.p
+12-20 09:56:33 done   results/table4/dpbrem_noattack_eps3_C0.5_seed1.p  final_acc=0.9590  (19.3 min)
+12-20 09:56:33 start  results/table4/dpbrem_noattack_eps3_C2_seed1.p
+12-20 10:02:43 done   results/table4/dpbrem_ipm_K10_eps3_C0.5_seed1.p  final_acc=0.9471  (19.2 min)
+12-20 10:02:43 start  results/table4/dpbrem_ipm_K10_eps3_C2_seed1.p
+12-20 10:10:18 done   results/table4/dpbrem_ipm_K20_eps3_C0.5_seed1.p  final_acc=0.8450  (19.0 min)
+12-20 10:10:18 start  results/table4/dpbrem_ipm_K20_eps3_C2_seed1.p
+12-20 10:15:38 done   results/table4/dpbrem_noattack_eps3_C2_seed1.p  final_acc=0.9580  (19.1 min)
+12-20 10:15:38 start  results/table4/dpbrem_noattack_eps3_C3_seed1.p
+12-20 10:21:48 done   results/table4/dpbrem_ipm_K10_eps3_C2_seed1.p  final_acc=0.9437  (19.1 min)
+12-20 10:21:48 start  results/table4/dpbrem_ipm_K10_eps3_C3_seed1.p
+12-20 10:29:34 done   results/table4/dpbrem_ipm_K20_eps3_C2_seed1.p  final_acc=0.8491  (19.3 min)
+12-20 10:29:34 start  results/table4/dpbrem_ipm_K20_eps3_C3_seed1.p
+12-20 10:34:54 done   results/table4/dpbrem_noattack_eps3_C3_seed1.p  final_acc=0.9578  (19.3 min)
+12-20 10:34:54 start  results/table4/dpbrem_noattack_eps3_C4_seed1.p
+12-20 10:41:39 done   results/table4/dpbrem_ipm_K10_eps3_C3_seed1.p  final_acc=0.9429  (19.8 min)
+12-20 10:41:39 start  results/table4/dpbrem_ipm_K10_eps3_C4_seed1.p
+12-20 10:49:09 done   results/table4/dpbrem_ipm_K20_eps3_C3_seed1.p  final_acc=0.8325  (19.6 min)
+12-20 10:49:09 start  results/table4/dpbrem_ipm_K20_eps3_C4_seed1.p
+12-20 10:53:54 done   results/table4/dpbrem_noattack_eps3_C4_seed1.p  final_acc=0.9578  (19.0 min)
+12-20 10:59:29 done   results/table4/dpbrem_ipm_K10_eps3_C4_seed1.p  final_acc=0.9429  (17.8 min)
+12-20 11:06:19 done   results/table4/dpbrem_ipm_K20_eps3_C4_seed1.p  final_acc=0.8031  (17.2 min)
+12-20 11:06:19 queue finished: 48 done, 0 failed
+post-queue done Sun Dec 20 11:47:24 CST 2026
