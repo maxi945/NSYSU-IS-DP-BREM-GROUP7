@@ -1,0 +1,9 @@
+[PASS] [1] data loading  clients=100, |D_i|={600}, classes/client mean=4.23 (min 2, max 6), Poisson batch mean=30.4 (expect 30), test=10000, normalized pixel mean/std=0.03/1.03
+[PASS] [2] Eq.(10) per-record clipping R=10.0  batch=36, records clipped=0, max|code-ref|=8.94e-08
+[PASS] [2] Eq.(10) per-record clipping R=0.5  batch=36, records clipped=36, max|code-ref|=5.59e-09
+[PASS] [3] Eq.(11) client momentum  beta=0.9; note: momentum starts at 0, so m_1=(1-beta)g_1 in code vs m_1=g_1 in the paper
+[PASS] [4] Eq.(12)+(13) centered clipping/mean/update  7/20 clients clipped to C=1.0, max clipped norm=1.000, max|m-ref|=9.3e-10, max|theta-ref|=3.7e-09
+[PASS] [5] Eq.(12) Gaussian noise std  empirical=0.006003, expected R*sigma/|I_t|=0.006000 (R=10.0, sigma=0.06, |I_t|=100)
+[PASS] [6] test_model accuracy  test_model=0.1247, manual=0.1247 on 10000 test images
+
+7/7 checks passed

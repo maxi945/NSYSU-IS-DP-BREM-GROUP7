@@ -1,0 +1,3 @@
+results/demo/dpbrem_ipm_K20_eps3_T100_seed1.p
+  method=DP-BREM  privacy=cdp  sigma=0.06  R=10.0  C=1.0  beta=0.9  attack=ipm  K=20/100  T=100  runs=1  seed=1
+  final_acc (mean over t >= 0.9T) = 0.4391   last_acc (t=99) = 0.4399

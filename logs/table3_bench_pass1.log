@@ -1,0 +1,44 @@
+device: NVIDIA GeForce RTX 4050 Laptop GPU  torch 2.15.0+cu132  rounds=30 warmup=5
+device: cuda
+Training time: 26 seconds
+batch  30 (p=0.05)  Baseline (FedSGD)            8.68 ms/client/round   (paper  11.80)
+device: cuda
+Training time: 25 seconds
+batch  30 (p=0.05)  FedSGD+DP (efficient)        8.50 ms/client/round   (paper  13.31)
+device: cuda
+Training time: 27 seconds
+batch  30 (p=0.05)  DP-BREM (DP+robust)          9.12 ms/client/round   (paper  13.72)
+device: cuda
+Training time: 198 seconds
+batch  30 (p=0.05)  FedSGD+DP (inefficient)     67.32 ms/client/round   (paper  41.06)
+device: cuda
+Training time: 34 seconds
+batch  60 (p=0.1)  Baseline (FedSGD)           11.55 ms/client/round   (paper  18.23)
+device: cuda
+Training time: 32 seconds
+batch  60 (p=0.1)  FedSGD+DP (efficient)       10.89 ms/client/round   (paper  19.79)
+device: cuda
+Training time: 33 seconds
+batch  60 (p=0.1)  DP-BREM (DP+robust)         11.07 ms/client/round   (paper  20.27)
+device: cuda
+Training time: 358 seconds
+batch  60 (p=0.1)  FedSGD+DP (inefficient)    123.08 ms/client/round   (paper  76.70)
+device: cuda
+Training time: 46 seconds
+batch 120 (p=0.2)  Baseline (FedSGD)           15.57 ms/client/round   (paper  31.22)
+device: cuda
+Training time: 46 seconds
+batch 120 (p=0.2)  FedSGD+DP (efficient)       15.80 ms/client/round   (paper  33.18)
+device: cuda
+Training time: 51 seconds
+batch 120 (p=0.2)  DP-BREM (DP+robust)         16.96 ms/client/round   (paper  33.70)
+device: cuda
+Training time: 654 seconds
+batch 120 (p=0.2)  FedSGD+DP (inefficient)    217.13 ms/client/round   (paper 149.32)
+
+ms per round per client (overhead vs Baseline; paper in brackets)
+batch           Baseline (FedSGD)       FedSGD+DP (efficient)         DP-BREM (DP+robust)     FedSGD+DP (inefficient)
+   30     8.68 ( +0.0% [ +0.0%])     8.50 ( -2.0% [+12.8%])     9.12 ( +5.1% [+16.3%])    67.32 (+675.4% [+248.0%])
+   60    11.55 ( +0.0% [ +0.0%])    10.89 ( -5.8% [ +8.6%])    11.07 ( -4.2% [+11.2%])   123.08 (+965.1% [+320.7%])
+  120    15.57 ( +0.0% [ +0.0%])    15.80 ( +1.5% [ +6.3%])    16.96 ( +8.9% [ +7.9%])   217.13 (+1294.9% [+378.3%])
+wrote results/table3/table3.csv / .json

@@ -1,0 +1,13 @@
+batch,p,setting,ms_per_client_round,sec_per_round,paper_ms,overhead_vs_baseline_pct,paper_overhead_pct
+30,0.05,Baseline (FedSGD),8.68,0.8682,11.8,0.0,0.0
+30,0.05,FedSGD+DP (efficient),8.5,0.8504,13.31,-2.0,12.8
+30,0.05,DP-BREM (DP+robust),9.12,0.9121,13.72,5.1,16.3
+30,0.05,FedSGD+DP (inefficient),67.32,6.7318,41.06,675.4,248.0
+60,0.1,Baseline (FedSGD),11.55,1.1555,18.23,0.0,0.0
+60,0.1,FedSGD+DP (efficient),10.89,1.0886,19.79,-5.8,8.6
+60,0.1,DP-BREM (DP+robust),11.07,1.1071,20.27,-4.2,11.2
+60,0.1,FedSGD+DP (inefficient),123.08,12.3076,76.7,965.1,320.7
+120,0.2,Baseline (FedSGD),15.57,1.5566,31.22,0.0,0.0
+120,0.2,FedSGD+DP (efficient),15.8,1.5803,33.18,1.5,6.3
+120,0.2,DP-BREM (DP+robust),16.96,1.6958,33.7,8.9,7.9
+120,0.2,FedSGD+DP (inefficient),217.13,21.7128,149.32,1294.9,378.3
