@@ -49,7 +49,7 @@ TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 ATTACKS = [("ipm", "IPM"), ("mtb", "MTB")]
 EPS_SIGMA = {"1": 0.15, "3": 0.06, "8": 0.029, "inf": 0.0}
 EPS_LABEL = {"1": "1", "3": "3", "8": "8", "inf": "∞"}
-Q_SIGMA = {1.0: 0.06, 0.8: 0.049, 0.6: 0.038, 0.4: 0.028, 0.2: 0.018}  # eps=3 for every q (privacy_calc.py)
+Q_SIGMA = {1.0: 0.06, 0.8: 0.049, 0.6: 0.038, 0.4: 0.028, 0.2: 0.0184}  # eps=3 for every q (privacy_calc.py)
 SAME = 0.03  # |ours - paper| <= 0.03 counts as "consistent" (includes the error of reading values off the plots)
 
 plt.rcParams.update({
