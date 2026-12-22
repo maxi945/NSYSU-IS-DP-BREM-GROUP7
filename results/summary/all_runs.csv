@@ -71,3 +71,15 @@ results/table4/dpbrem_noattack_eps3_C0.5_seed1.p,DP-BREM,mnist,no_attack,0,0.06,
 results/table4/dpbrem_noattack_eps3_C2_seed1.p,DP-BREM,mnist,no_attack,0,0.06,10.0,2.0,1.0,0.05,0.9,0.1,0.1,100,1000,1,1,0.958
 results/table4/dpbrem_noattack_eps3_C3_seed1.p,DP-BREM,mnist,no_attack,0,0.06,10.0,3.0,1.0,0.05,0.9,0.1,0.1,100,1000,1,1,0.9578
 results/table4/dpbrem_noattack_eps3_C4_seed1.p,DP-BREM,mnist,no_attack,0,0.06,10.0,4.0,1.0,0.05,0.9,0.1,0.1,100,1000,1,1,0.9578
+results/table5/dpbrem_mtb_K10_eps3_q0.2_seed1.p,DP-BREM,mnist,mtb,10,0.0184,10.0,1.0,0.2,0.05,0.9,0.1,0.1,100,1000,1,1,0.9521
+results/table5/dpbrem_mtb_K10_eps3_q0.4_seed1.p,DP-BREM,mnist,mtb,10,0.028,10.0,1.0,0.4,0.05,0.9,0.1,0.1,100,1000,1,1,0.9512
+results/table5/dpbrem_mtb_K10_eps3_q0.6_seed1.p,DP-BREM,mnist,mtb,10,0.038,10.0,1.0,0.6,0.05,0.9,0.1,0.1,100,1000,1,1,0.9502
+results/table5/dpbrem_mtb_K10_eps3_q0.8_seed1.p,DP-BREM,mnist,mtb,10,0.049,10.0,1.0,0.8,0.05,0.9,0.1,0.1,100,1000,1,1,0.9505
+results/table5/dpbrem_mtb_K20_eps3_q0.2_seed1.p,DP-BREM,mnist,mtb,20,0.0184,10.0,1.0,0.2,0.05,0.9,0.1,0.1,100,1000,1,1,0.9327
+results/table5/dpbrem_mtb_K20_eps3_q0.4_seed1.p,DP-BREM,mnist,mtb,20,0.028,10.0,1.0,0.4,0.05,0.9,0.1,0.1,100,1000,1,1,0.9328
+results/table5/dpbrem_mtb_K20_eps3_q0.6_seed1.p,DP-BREM,mnist,mtb,20,0.038,10.0,1.0,0.6,0.05,0.9,0.1,0.1,100,1000,1,1,0.9322
+results/table5/dpbrem_mtb_K20_eps3_q0.8_seed1.p,DP-BREM,mnist,mtb,20,0.049,10.0,1.0,0.8,0.05,0.9,0.1,0.1,100,1000,1,1,0.9318
+results/table5/dpbrem_noattack_eps3_q0.2_seed1.p,DP-BREM,mnist,no_attack,0,0.0184,10.0,1.0,0.2,0.05,0.9,0.1,0.1,100,1000,1,1,0.9597
+results/table5/dpbrem_noattack_eps3_q0.4_seed1.p,DP-BREM,mnist,no_attack,0,0.028,10.0,1.0,0.4,0.05,0.9,0.1,0.1,100,1000,1,1,0.9589
+results/table5/dpbrem_noattack_eps3_q0.6_seed1.p,DP-BREM,mnist,no_attack,0,0.038,10.0,1.0,0.6,0.05,0.9,0.1,0.1,100,1000,1,1,0.9587
+results/table5/dpbrem_noattack_eps3_q0.8_seed1.p,DP-BREM,mnist,no_attack,0,0.049,10.0,1.0,0.8,0.05,0.9,0.1,0.1,100,1000,1,1,0.9587
